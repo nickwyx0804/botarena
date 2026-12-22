@@ -35,6 +35,12 @@
   button.btn:disabled{opacity:.45;cursor:default}
   .meta{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--muted)}
   .meta b{color:var(--accent)}
+  .seedhash{font-family:ui-monospace,Consolas,monospace;font-weight:800;color:var(--text);
+       background:#0a0f1e;border:1px solid var(--accent);border-radius:12px;padding:8px 16px;
+       display:inline-block;letter-spacing:.4px}
+  .seedhash b{color:var(--accent)}
+  .seedhash.arena{font-size:27px}
+  .seedhash.replay{font-size:42px;margin-top:12px}
   .versus{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:6px}
   .fighter{border-radius:14px;padding:16px 18px;border:1px solid var(--line);background:#0d1425}
   .fighter.a{border-top:4px solid var(--a)} .fighter.b{border-top:4px solid var(--b)}
@@ -98,8 +104,8 @@
       <div><label for="selB">Bot B</label><select id="selB"></select></div>
       <div><label for="seedInput">Seed</label><input type="text" id="seedInput" value="arena-42"></div>
       <button class="btn" id="btnNewDuel">New duel</button>
-      <div class="meta" id="arenaMeta"></div>
     </div>
+    <div style="margin-top:12px"><span class="seedhash arena" id="arenaMeta"></span></div>
     <div class="versus">
       <div class="fighter a">
         <h3 id="nameA">—</h3><div class="style" id="styleA"></div>
@@ -144,8 +150,8 @@
       <div><label for="repB">Bot B</label><select id="repB"></select></div>
       <div><label for="repSeed">Seed</label><input type="text" id="repSeed" value="arena-42"></div>
       <button class="btn" id="btnLoadReplay">Load replay</button>
-      <div class="meta" id="replayMeta"></div>
     </div>
+    <div><span class="seedhash replay" id="replayMeta"></span></div>
     <div class="ordercard">
       <div class="ord" id="repTitle">Load a finished duel from its seed.</div>
       <div class="sub" id="repSub"></div>
@@ -563,7 +569,7 @@ function renderArena(){
   const nameA = botById(log.botA), nameB = botById(log.botB);
   $("nameA").textContent = nameA.name; $("styleA").textContent = nameA.style;
   $("nameB").textContent = nameB.name; $("styleB").textContent = nameB.style;
-  $("arenaMeta").innerHTML = `seed <b>${esc(log.seed)}</b> · log hash <b>${log.hash}</b>`;
+  $("arenaMeta").innerHTML = `SEED <b>${esc(log.seed)}</b> · LOG HASH <b>${log.hash}</b>`;
   const scoreA = cur ? cur.scoreA : 0, scoreB = cur ? cur.scoreB : 0;
   const capA = cur ? cur.capA : START_CAPACITY, capB = cur ? cur.capB : START_CAPACITY;
   $("scoreA").textContent = scoreA; $("scoreB").textContent = scoreB;
@@ -619,8 +625,7 @@ function loadReplay(log){
 function renderReplay(){
   const log = replay.log; if (!log) return;
   const steps = duelSteps(log);
-  $("replayMeta").innerHTML = `seed <b>${esc(log.seed)}</b> · log hash <b>${log.hash}</b> · ` +
-    `${esc(botById(log.botA).name)} vs ${esc(botById(log.botB).name)}`;
+  $("replayMeta").innerHTML = `SEED <b>${esc(log.seed)}</b> · LOG HASH <b>${log.hash}</b>`;
   $("repStepLabel").textContent = `order ${replay.step} / 60`;
   $("repSlider").value = replay.step;
   if (replay.step === 0){
